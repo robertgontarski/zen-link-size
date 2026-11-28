@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Manifests, stylesheet and installer
+        run: python3 -I -m unittest discover -s test -p 'test_*.py' -v
+      - name: Lint installer
+        run: shellcheck install.sh

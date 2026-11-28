@@ -1,0 +1,18 @@
+{
+  "id": "zen-link-size",
+  "name": "Zen Link Size",
+  "description": "Set the size of tab titles, the space between tabs and the padding inside them from Zen's mod settings.",
+  "homepage": "https://github.com/robertgontarski/zen-link-size",
+  "readme": "https://raw.githubusercontent.com/robertgontarski/zen-link-size/main/README.md",
+  "image": "https://raw.githubusercontent.com/robertgontarski/zen-link-size/main/docs/preview-compact.png",
+  "author": "robertgontarski",
+  "version": "1.0.0",
+  "tags": ["tabs", "sidebar", "font size", "spacing", "compact"],
+  "fork": ["zen"],
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "preferences": "preferences.json",
+  "createdAt": "2026-11-28",
+  "updatedAt": "2026-11-28"
+}

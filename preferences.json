@@ -1,0 +1,26 @@
+[
+  {
+    "property": "zen-link-size.font-size",
+    "label": "Tab title size (empty: Zen's)",
+    "type": "string",
+    "placeholder": "e.g. 13px"
+  },
+  {
+    "property": "zen-link-size.tab-gap",
+    "label": "Space between tabs (empty: Zen's)",
+    "type": "string",
+    "placeholder": "e.g. 4px"
+  },
+  {
+    "property": "zen-link-size.padding-block",
+    "label": "Padding above and below the title (empty: Zen's)",
+    "type": "string",
+    "placeholder": "e.g. 6px"
+  },
+  {
+    "property": "zen-link-size.padding-inline",
+    "label": "Padding at the sides of a tab (empty: Zen's)",
+    "type": "string",
+    "placeholder": "e.g. 8px"
+  }
+]

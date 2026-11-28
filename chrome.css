@@ -1,0 +1,96 @@
+/* Zen Link Size: the size of tab titles, the space between tabs and the
+ * padding inside them, set from Zen's mod settings.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ *
+ * Zen puts every filled-in setting from preferences.json on :root as
+ * --zen-link-size-<name>, and removes it when the field is emptied. An empty
+ * setting falls back to Zen's own value, so the mod changes nothing until a
+ * field is filled in.
+ *
+ * Zen applies mods below its own styles in the cascade, so Zen's rules win
+ * over a mod's whatever their selectors. The mod mostly sets variables on elements where
+ * Zen sets none; where it has to override a property Zen sets, it uses
+ * !important.
+ *
+ * No @namespace on purpose: Zen joins the styles of all mods into one sheet,
+ * where an @namespace after the first rule would be dropped. */
+
+/* Zen's own values, captured on the tab list. A var() in a custom property is
+ * resolved where it is declared, so these keep Zen's numbers even after the
+ * tabs below override the originals. */
+#tabbrowser-tabs {
+  --zls-zen-tab-min-height: var(--tab-min-height);
+  --zls-zen-margin-block: var(--tab-margin-block);
+  --zls-zen-padding-inline: var(--tab-padding-inline);
+
+  /* Zen Link Groups, when it is installed: where its tree line runs (the
+   * middle of the tab icon) and where the curve into the last child ends. */
+  --zls-zlg-line-x: var(--zlg-line-x);
+  --zls-zlg-elbow-reach: var(--zlg-elbow-reach);
+}
+
+/* Only the expanded sidebar: the collapsed one shows icons without titles. */
+#navigator-toolbox[zen-sidebar-expanded="true"] #tabbrowser-arrowscrollbox {
+  /* Title size. The pinned and the regular part of every space, with
+   * folders and Zen Link Groups' anchor rows; not Essentials, which sit
+   * outside the scroll box and show icons only. An empty or invalid value
+   * leaves the declaration invalid, and font-size then inherits Zen's. */
+  & .zen-workspace-tabs-section {
+    font-size: var(--zen-link-size-font-size);
+  }
+
+  /* Not the glance preview drawn inside a tab, which is a tab too, nor the
+   * tabs of a split view, which sit side by side in one frame and keep Zen's
+   * sizes (their titles still follow the title size). */
+  & .tabbrowser-tab:not([zen-glance-tab], [split-view-group] .tabbrowser-tab) {
+    /* Space between tabs. Zen keeps --tab-margin-block above and below each
+     * tab's background, inside the tab, so neighbours are twice that apart
+     * and their boxes still touch. */
+    --zls-margin-block: calc(var(--zen-link-size-tab-gap) / 2);
+    --tab-margin-block: var(--zls-margin-block, var(--zls-zen-margin-block));
+
+    /* Padding above and below the title: the tab's height becomes the
+     * title's line box (never less than the 16px icon) plus the padding.
+     * Empty, it keeps Zen's fixed tab height. */
+    --zls-min-height: calc(
+      max(var(--tab-label-line-height) * 1em, 16px) + 2 * var(--zen-link-size-padding-block)
+    );
+    --tab-min-height: var(--zls-min-height, var(--zls-zen-tab-min-height));
+
+    /* Padding at the sides, before the icon and after the close button. */
+    --tab-padding-inline: var(--zen-link-size-padding-inline, var(--zls-zen-padding-inline));
+
+    /* Zen also uses --tab-margin-block for the background's side margins and
+     * for where the reset button of a pinned tab starts, level with the
+     * background's left edge. Keep both where Zen has them, so the gap does
+     * not move the edges sideways. */
+    & > .tab-stack > .tab-background {
+      margin-inline: var(--zls-zen-margin-block) !important;
+    }
+
+    & .tab-reset-pin-button {
+      margin-left: calc(-1 * var(--tab-padding-inline) + var(--zls-zen-margin-block)) !important;
+    }
+
+    /* A pinned tab whose page changed shows its icon at a fixed spot inside
+     * the reset button. Move it as far as the side padding moves the rest. */
+    &[zen-pinned-changed="true"] > .tab-stack > .tab-content > .tab-icon-stack {
+      translate: var(--zls-icon-shift) 0;
+    }
+  }
+
+  /* Zen Link Groups draws its tree line through the middle of the tab icon.
+   * Side padding moves the icon, so the line and the curve into the last
+   * child move with it. Without Zen Link Groups these stay invalid and
+   * nothing reads them. */
+  & :is(.tabbrowser-tab:not([zen-glance-tab], [split-view-group] .tabbrowser-tab), .zlg-anchor) {
+    --zls-icon-shift: calc(
+      var(--zen-link-size-padding-inline, var(--zls-zen-padding-inline)) - var(--zls-zen-padding-inline)
+    );
+    --zlg-line-x: calc(var(--zls-zlg-line-x) + var(--zls-icon-shift));
+    --zlg-elbow-reach: calc(var(--zls-zlg-elbow-reach) + var(--zls-icon-shift));
+  }
+}
