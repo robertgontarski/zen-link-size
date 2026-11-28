@@ -32,7 +32,7 @@ The values are stored in `about:config` as `zen-link-size.font-size`, `zen-link-
 
 ## With Zen Link Groups
 
-[Zen Link Groups](https://github.com/robertgontarski/zen-link-groups) draws its tree line through the middle of the tab icon (`--zlg-line-x`). When the side padding moves the icon, this mod moves the line and the curve into the last child by the same amount, starting from Zen Link Groups' own value, including one you set in its settings. The gap between tabs does not break the line: Zen keeps the gap inside each tab, so neighbouring tabs still touch.
+[Zen Link Groups](https://github.com/robertgontarski/zen-link-groups) draws its tree line through the middle of the tab icon (`--zlg-line-x`). When the side padding moves the icon, this mod moves the line and the curve into the last child by the same amount, starting from Zen Link Groups' own value, including one you set in its settings. The gap between tabs does not break the line: Zen keeps the gap inside each tab, so neighbouring tabs still touch. In low tabs, use Zen Link Groups 1.2.1 or later: earlier versions start the line under a parent a few pixels inside its icon.
 
 ## Install
 
@@ -104,7 +104,6 @@ CI runs the tests without a browser and lints the installer. The end-to-end test
 
 - The mod follows the variables Zen 1.24 uses for its tabs. A Zen update that renames them can stop a setting from working; empty fields keep working either way.
 - Values without a unit (`13` instead of `13px`) are not valid CSS. An invalid title size falls back to Zen's; an invalid gap or padding gives no gap or padding.
-- Zen Link Groups starts its line under a parent at 70% of the parent's height, which suits Zen's default tab height. In very short tabs (about 24px) the line starts a few pixels inside the parent's icon.
 
 ## License
 
